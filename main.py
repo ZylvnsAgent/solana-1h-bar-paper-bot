@@ -224,6 +224,7 @@ class Bot:
                 sold.add(symbol)
 
         # Rebalance every REBALANCE_EVERY bars toward target weights.
+        # The first rebalance waits for a 6h momentum leg to exist.
         if seq % REBALANCE_EVERY == 0 and seq > 0:
             scored = []
             for symbol in self.symbols:
